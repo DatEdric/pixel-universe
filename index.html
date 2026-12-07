@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="description" content="Một thiên hà điểm ảnh xoắn ốc được tạo từ các điểm tọa độ chuyển động." />
+    <title>Pixel Galaxy — Thiên hà điểm ảnh</title>
+  </head>
+  <body>
+    <main class="universe-app">
+      <canvas id="universe" aria-label="Mô phỏng thiên hà xoắn ốc bằng các điểm tọa độ"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="noise" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Pixel Galaxy">
+          <span class="brand-orbit" aria-hidden="true"></span>
+          <span>PIXEL<span class="wordmark-light">GALAXY</span></span>
+        </a>
+        <div class="system-status"><span class="status-pulse"></span> HỆ MÔ PHỎNG ĐANG HOẠT ĐỘNG</div>
+        <div class="topbar-index">THIÊN HÀ SỐ 001 <span>·</span> 2D</div>
+      </header>
+
+      <section class="intro">
+        <span class="eyebrow"><span class="eyebrow-line"></span> MÔ PHỎNG THIÊN HÀ / 01</span>
+        <h1>Điểm ảnh<br />hóa thành <em>thiên hà.</em></h1>
+        <p>Hàng ngàn điểm tọa độ, cùng vẽ nên một dải ngân hà.</p>
+      </section>
+
+      <aside class="control-panel glass-panel" id="control-panel" aria-label="Điều khiển mô phỏng">
+        <div class="panel-topline">
+          <span class="eyebrow">ĐIỀU KHIỂN MÔ PHỎNG</span>
+          <div class="panel-heading-actions">
+            <span class="live-indicator"><i></i> LIVE</span>
+            <button class="panel-close" id="close-controls" aria-label="Đóng bảng điều khiển">×</button>
+          </div>
+        </div>
+
+        <label class="control" for="gravity">
+          <span class="control-name">Tốc độ xoắn</span>
+          <output id="gravity-value">0.5×</output>
+          <input id="gravity" type="range" min="0.2" max="1.4" value="0.45" step="0.05" />
+          <span class="range-labels"><span>YẾU</span><span>MẠNH</span></span>
+        </label>
+
+        <label class="control" for="particle-count">
+          <span class="control-name">Mật độ điểm ảnh</span>
+          <output id="particle-value">9.000</output>
+          <input id="particle-count" type="range" min="3000" max="24000" value="9000" step="1000" />
+          <span class="range-labels"><span>THƯA</span><span>DÀY</span></span>
+        </label>
+
+        <label class="control" for="trail-length">
+          <span class="control-name">Độ lấp lánh</span>
+          <output id="trail-value">45%</output>
+          <input id="trail-length" type="range" min="0" max="100" value="45" step="5" />
+          <span class="range-labels"><span>NHẸ</span><span>RỰC RỠ</span></span>
+        </label>
+
+        <div class="panel-actions">
+          <button class="action-button primary-action" id="pulse-button">
+            <span class="pulse-icon" aria-hidden="true">⌁</span>
+            <span>KÍCH HOẠT SÓNG XOẮN</span>
+          </button>
+          <button class="action-button" id="pause-button" aria-label="Tạm dừng mô phỏng">
+            <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+          </button>
+          <button class="action-button" id="reset-button" aria-label="Đặt lại mô phỏng">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+        <p class="panel-hint">KÉO TÂM THIÊN HÀ <span>·</span> NHẤN ĐỂ TẠO SÓNG XOẮN</p>
+      </aside>
+
+      <section class="data-panel glass-panel" id="data-panel" aria-label="Thông số vũ trụ">
+        <div class="data-heading">
+          <span class="eyebrow">SỰ KIỆN ĐANG DIỄN RA</span>
+          <span class="event-index">EH / 01</span>
+          <button class="panel-close" id="close-data" aria-label="Đóng thông số">×</button>
+        </div>
+        <div class="event-title"><span class="event-dot"></span> THIÊN HÀ ĐANG XOẮN ỐC</div>
+        <div class="data-grid">
+          <div class="data-cell">
+            <span>ĐIỂM SAO</span>
+            <strong id="active-count">8.000</strong>
+          </div>
+          <div class="data-cell">
+            <span>MẶT PHẲNG</span>
+            <strong id="disk-state">DẸT</strong>
+          </div>
+          <div class="data-cell">
+            <span>TÂM SÁNG</span>
+            <strong id="core-brightness">0%</strong>
+          </div>
+          <div class="data-cell">
+            <span>TUỔI MÔ PHỎNG</span>
+            <strong id="elapsed-time">00:00</strong>
+          </div>
+        </div>
+        <div class="mass-meter">
+          <div class="mass-label"><span>ĐỘ SÁNG TÂM</span><span id="mass-value">12%</span></div>
+          <div class="mass-track"><span id="mass-fill"></span></div>
+        </div>
+      </section>
+
+      <div class="interaction-tip"><span class="tip-cursor">✣</span> LĂN CHUỘT ĐỂ THU PHÓNG <i></i> SPACE ĐỂ TẠM DỪNG</div>
+      <footer class="footer">
+        <span>ĐƯỢC TẠO TỪ NHỮNG ĐIỂM NHỎ BÉ <b>✳</b></span>
+        <span>JAVASCRIPT <i></i> CANVAS 2D <i></i> ĐIỂM TỌA ĐỘ</span>
+        <span class="footer-actions">
+          <span class="fps-label" id="fps-readout">60 FPS</span>
+          <button class="panel-trigger" id="data-toggle" aria-controls="data-panel" aria-expanded="true">
+            <span aria-hidden="true">⌁</span> THÔNG SỐ
+          </button>
+          <button class="panel-trigger" id="controls-toggle" aria-controls="control-panel" aria-expanded="true">
+            <span aria-hidden="true">☷</span> ĐIỀU CHỈNH
+          </button>
+        </span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
